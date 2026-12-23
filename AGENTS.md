@@ -24,6 +24,8 @@ branch rules where they differ, here and in [git-workflow.md](.agents/rules/git-
 | `master` | Upstream's branch. We do not use it. |
 
 - `origin` is the fork and `upstream` is the original project. Push only to `origin`.
+- Agents may push `main` to `origin` without asking. Never force-push it. This replaces the push rule under
+  [human ownership](#human-ownership) for that branch only; other branches still need an explicit instruction.
 - Our own work: branch from `main`, compare against `main`, and merge back into `main`.
 - Work meant for the original project: branch from a freshly fetched `upstream/develop`, never from `main`.
 - New upstream release: run `git fetch upstream --tags`, then merge the release tag into `main`. Never rebase `main`.
