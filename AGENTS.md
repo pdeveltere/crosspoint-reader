@@ -28,8 +28,8 @@ branch rules where they differ, here and in [git-workflow.md](.agents/rules/git-
   [human ownership](#human-ownership) for that branch only; other branches still need an explicit instruction.
 - Our own work: branch from `main`, compare against `main`, and merge back into `main`.
 - Work meant for the original project: branch from a freshly fetched `upstream/develop`, never from `main`.
-- New upstream release: run `git fetch upstream --tags`, then merge the release tag into `main`. Never rebase `main`.
-  Upstream's `develop` is ahead of its releases, so merge tags only.
+- Upstream changes: `main` follows upstream's `develop`, not its release tags. Run `git fetch upstream`, then merge
+  `upstream/develop` into `main`. Never rebase `main`.
 - The primary checkout stays on `main`. Make changes in a worktree under `.agents/worktrees/<branch-slug>`,
   which `.gitignore` covers.
 - Run `git submodule update --init --recursive` in each new worktree and after switching between `main` and `develop`:
