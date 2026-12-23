@@ -19,7 +19,7 @@ branch rules where they differ, here and in [git-workflow.md](.agents/rules/git-
 
 | Branch | Role |
 | --- | --- |
-| `main` | Our long-lived branch and the fork's default. Started from upstream tag `2.1.0`; tracks `origin/main`. |
+| `main` | Our long-lived branch and the fork's default. Based on upstream `develop` at `c23953ee` (2026-12-23); tracks `origin/main`. |
 | `develop` | Upstream's integration branch. Tracks `upstream/develop`; do not commit our work here. |
 | `master` | Upstream's branch. We do not use it. |
 
