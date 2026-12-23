@@ -28,6 +28,7 @@ lib/EpdFont/scripts/output/
 # Claude Code: keep local agent state out (worktrees, scheduled-task
 # locks, settings.local, scout CLEANUP.md).
 .claude/*
+/.agents/worktrees/
 /managed_components
 /.dummy
 /CMakeLists.txt

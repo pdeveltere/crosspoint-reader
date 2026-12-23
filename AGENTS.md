@@ -12,9 +12,33 @@ Use the [SDK documentation](freeink-sdk/docs/README.md) and
 Check `git submodule status`: a different local SDK revision must be accounted
 for, not silently treated as the pinned firmware dependency.
 
+## Fork workflow
+
+This is `pdeveltere/crosspoint-reader`, a fork of `crosspoint-reader/crosspoint-reader`. This section replaces upstream's
+branch rules where they differ, here and in [git-workflow.md](.agents/rules/git-workflow.md).
+
+| Branch | Role |
+| --- | --- |
+| `main` | Our long-lived branch and the fork's default. Started from upstream tag `2.1.0`; tracks `origin/main`. |
+| `develop` | Upstream's integration branch. Tracks `upstream/develop`; do not commit our work here. |
+| `master` | Upstream's branch. We do not use it. |
+
+- `origin` is the fork and `upstream` is the original project. Push only to `origin`.
+- Our own work: branch from `main`, compare against `main`, and merge back into `main`.
+- Work meant for the original project: branch from a freshly fetched `upstream/develop`, never from `main`.
+- New upstream release: run `git fetch upstream --tags`, then merge the release tag into `main`. Never rebase `main`.
+  Upstream's `develop` is ahead of its releases, so merge tags only.
+- The primary checkout stays on `main`. Make changes in a worktree under `.agents/worktrees/<branch-slug>`,
+  which `.gitignore` covers.
+- Run `git submodule update --init --recursive` in each new worktree and after switching between `main` and `develop`:
+  they pin different FreeInk SDK revisions. Switching from `develop` to `main` can leave
+  `freeink-sdk/libs/display/epdiy` behind as untracked files. Check it for local changes before deleting it.
+- Git cannot move a worktree that contains submodules. Check that it is clean, remove it, and add it again.
+- `.github/workflows/ci.yml` runs on pushes to `develop` and on pull requests, so a push to `main` does not start it.
+
 ## Start here
 
-At session start, run `uname -s`, `git branch --show-current`, `git remote -v`, and `git status --short`. Integration work targets `develop`.
+At session start, run `uname -s`, `git branch --show-current`, `git remote -v`, and `git status --short`. Our integration work targets `main`; see [fork workflow](#fork-workflow).
 
 Act as a senior embedded C++ engineer. Base claims on repository evidence: cite the paths and line numbers that justify a proposed change. Explain the mechanism behind performance or memory claims and justify every new heap allocation. For every fix, tell the human how to verify it.
 
