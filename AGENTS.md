@@ -30,6 +30,12 @@ branch rules where they differ, here and in [git-workflow.md](.agents/rules/git-
 - Work meant for the original project: branch from a freshly fetched `upstream/develop`, never from `main`.
 - Upstream changes: `main` follows upstream's `develop`, not its release tags. Run `git fetch upstream`, then merge
   `upstream/develop` into `main`. Never rebase `main`.
+- Keep `main` current: at session start, run `git fetch upstream` and
+  `git log -1 --format=%cr $(git merge-base main upstream/develop)`. If that commit is over a week old and
+  `git rev-list --count main..upstream/develop` is not 0, sync before other work, without asking. Skip read-only sessions.
+- To sync: merge in a worktree, update submodules, then run the `default` firmware build and the host unit tests.
+  If they pass, fast-forward `main` and push it to `origin`. If a conflict is unclear or a check fails, do not push;
+  tell the human.
 - The primary checkout stays on `main`. Make changes in a worktree under `.agents/worktrees/<branch-slug>`,
   which `.gitignore` covers.
 - Run `git submodule update --init --recursive` in each new worktree and after switching between `main` and `develop`:
