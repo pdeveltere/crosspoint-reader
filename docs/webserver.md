@@ -27,6 +27,7 @@ networks or in hotspot mode when you control who is connected.
 |------|----------|
 | **Join Network** | You want the reader to join an existing Wi-Fi network. |
 | **Calibre Wireless** | You want to receive books from the CrossPoint Calibre plugin workflow. |
+| **Peepee's Archive Wireless** | You want to receive books from the Peepee's Archive app. |
 | **Create Hotspot** | You want the reader to create its own open Wi-Fi network. |
 
 ## Join Network Mode
@@ -76,6 +77,12 @@ upload protocol.
 
 For Calibre OPDS browsing, add `/opds` to the catalog URL when configuring an
 OPDS server.
+
+## Peepee's Archive Wireless Mode
+
+This mode starts the same web server in station mode. The app finds the reader
+through UDP discovery and uploads books with `POST /upload`. The reader shows the
+book that arrives and the number of books received.
 
 ## Web Interface
 
@@ -157,7 +164,8 @@ Endpoint details are documented in [webserver-endpoints.md](./webserver-endpoint
 - The WebSocket upload server runs on port 81.
 - There is no authentication.
 - Anyone on the same network can access the web interface while it is running.
-- The server stops when you exit File Transfer or Calibre Wireless mode.
+- The server stops when you exit File Transfer, Calibre Wireless, or
+  Peepee's Archive Wireless mode.
 - Hotspot mode creates an open network for connectivity fallback; disconnect when done.
 
 ## Tips

@@ -6,6 +6,7 @@
 #include <GfxRenderer.h>
 #include <HalGPIO.h>
 #include <I18n.h>
+#include <Memory.h>
 #include <WiFi.h>
 
 #include <cstddef>
@@ -14,6 +15,7 @@
 #include "NetworkModeSelectionActivity.h"
 #include "SilentRestart.h"
 #include "WifiSelectionActivity.h"
+#include "activities/network/ArchiveWirelessActivity.h"
 #include "activities/network/CalibreConnectActivity.h"
 #include "components/UITheme.h"
 #include "fontIds.h"
@@ -150,6 +152,8 @@ void CrossPointWebServerActivity::onNetworkModeSelected(const NetworkMode mode) 
   const char* modeName = "Join Network";
   if (mode == NetworkMode::CONNECT_CALIBRE) {
     modeName = "Connect to Calibre";
+  } else if (mode == NetworkMode::ARCHIVE_WIRELESS) {
+    modeName = "Peepee's Archive Wireless";
   } else if (mode == NetworkMode::CREATE_HOTSPOT) {
     modeName = "Create Hotspot";
   } else if (mode == NetworkMode::OPDS_BROWSER) {
@@ -196,6 +200,18 @@ void CrossPointWebServerActivity::onNetworkModeSelected(const NetworkMode mode) 
                                    }
                                  });
         });
+    return;
+  }
+
+  if (mode == NetworkMode::ARCHIVE_WIRELESS) {
+    auto archive = makeUniqueNoThrow<ArchiveWirelessActivity>(renderer, mappedInput);
+    if (!archive) {
+      LOG_ERR("WEBACT", "OOM: archive wireless");
+      onGoHome();
+      return;
+    }
+    // Leaving restarts the reader to Home once Wi-Fi was on; otherwise this shows the mode list again.
+    startActivityForResult(std::move(archive), [this](const ActivityResult&) { onWifiSelectionComplete(false); });
     return;
   }
 

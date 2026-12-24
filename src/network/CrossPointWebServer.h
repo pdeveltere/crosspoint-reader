@@ -39,6 +39,7 @@ class CrossPointWebServer {
     String path = "/";
     size_t size = 0;
     bool success = false;
+    uint32_t completed = 0;  // successful uploads so far
     String error = "";
     // Overwriting an existing file: data goes to "<file>.part", which replaces
     // the file only after the whole upload is written.
