@@ -20,7 +20,6 @@ struct ModeRow {
 
 constexpr ModeRow MODE_ROWS[] = {
     {NetworkMode::JOIN_NETWORK, StrId::STR_JOIN_NETWORK, StrId::STR_JOIN_DESC, UIIcon::Wifi},
-    {NetworkMode::CONNECT_CALIBRE, StrId::STR_CALIBRE_WIRELESS, StrId::STR_CALIBRE_DESC, UIIcon::Library},
     {NetworkMode::ARCHIVE_WIRELESS, StrId::STR_ARCHIVE_WIRELESS, StrId::STR_ARCHIVE_WIRELESS_DESC, UIIcon::Library},
     {NetworkMode::CREATE_HOTSPOT, StrId::STR_CREATE_HOTSPOT, StrId::STR_HOTSPOT_DESC, UIIcon::Hotspot},
     {NetworkMode::OPDS_BROWSER, StrId::STR_OPDS_BROWSER, StrId::STR_OPDS_DESC, UIIcon::Book},

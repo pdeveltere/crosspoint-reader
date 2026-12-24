@@ -5,8 +5,8 @@ transfer, device settings, Wi-Fi/OPDS management, and SD-card font management.
 
 ## Overview
 
-The web server is available while the device is in **File Transfer** or
-**Calibre Wireless** mode. It can:
+The web server is available while the device is in **File Transfer**
+mode. It can:
 
 - Upload, download, rename, move, and delete files on the SD card
 - Create folders
@@ -25,8 +25,7 @@ networks or in hotspot mode when you control who is connected.
 
 | Mode | Use when |
 |------|----------|
-| **Join Network** | You want the reader to join an existing Wi-Fi network. |
-| **Calibre Wireless** | You want to receive books from the CrossPoint Calibre plugin workflow. |
+| **Join Network** | You want the reader to join an existing Wi-Fi network. Also use this for the CrossPoint Calibre plugin. |
 | **Peepee's Archive Wireless** | You want to receive books from the Peepee's Archive app. |
 | **Create Hotspot** | You want the reader to create its own open Wi-Fi network. |
 
@@ -68,12 +67,11 @@ CrossPoint-Reader
 The reader displays one QR code for joining the hotspot and another QR code for
 opening the web interface.
 
-## Calibre Wireless Mode
+## Calibre Uploads
 
-Calibre Wireless starts the same web server in station mode, then displays setup
-instructions and upload progress on the reader. Use this mode with the
-CrossPoint Calibre plugin or other clients that speak the documented WebSocket
-upload protocol.
+The CrossPoint Calibre plugin and other clients that speak the documented
+WebSocket upload protocol work in Join Network mode. The reader does not show
+upload progress for them.
 
 For Calibre OPDS browsing, add `/opds` to the catalog URL when configuring an
 OPDS server.
@@ -164,7 +162,7 @@ Endpoint details are documented in [webserver-endpoints.md](./webserver-endpoint
 - The WebSocket upload server runs on port 81.
 - There is no authentication.
 - Anyone on the same network can access the web interface while it is running.
-- The server stops when you exit File Transfer, Calibre Wireless, or
+- The server stops when you exit File Transfer or
   Peepee's Archive Wireless mode.
 - Hotspot mode creates an open network for connectivity fallback; disconnect when done.
 

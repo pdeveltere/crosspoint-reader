@@ -4,12 +4,11 @@
 
 #include "activities/UiListActivity.h"
 
-enum class NetworkMode { JOIN_NETWORK, CONNECT_CALIBRE, CREATE_HOTSPOT, USB_DRIVE, OPDS_BROWSER, ARCHIVE_WIRELESS };
+enum class NetworkMode { JOIN_NETWORK, CREATE_HOTSPOT, USB_DRIVE, OPDS_BROWSER, ARCHIVE_WIRELESS };
 
 /**
  * NetworkModeSelectionActivity presents the user with a choice:
  * - "Join a Network" - Connect to an existing WiFi network (STA mode)
- * - "Calibre Wireless" - Use Calibre wireless device transfers
  * - "Peepee's Archive Wireless" - Receive books from the Peepee's Archive app
  * - "Create Hotspot" - Create an Access Point that others can connect to (AP mode)
  * - "OPDS Browser" - Browse OPDS catalogs, or add a server when none is configured.
@@ -26,9 +25,9 @@ class NetworkModeSelectionActivity final : public UiListActivity {
   explicit NetworkModeSelectionActivity(GfxRenderer& renderer, MappedInputManager& mappedInput);
 
 #if FREEINK_CAP_USB_MSC
-  static constexpr int MAX_ITEM_COUNT = 6;
-#else
   static constexpr int MAX_ITEM_COUNT = 5;
+#else
+  static constexpr int MAX_ITEM_COUNT = 4;
 #endif
 
   void onModeSelected(NetworkMode mode);

@@ -1,7 +1,7 @@
 # Webserver Endpoints
 
 This document describes the HTTP, WebSocket, WebDAV, and discovery endpoints
-available while CrossPoint Reader is in File Transfer, Calibre Wireless, or
+available while CrossPoint Reader is in File Transfer or
 Peepee's Archive Wireless mode.
 
 - HTTP server: port 80
@@ -564,11 +564,6 @@ The final field is the WebSocket upload port.
   name or a single-label name such as `crosspoint`) gets
   `302 Location: http://<AP IP>/`, so phones and computers can open the home
   page as a captive portal. Other methods are not redirected.
-
-### Calibre Wireless
-
-Calibre Wireless starts the same web server in STA mode and displays setup
-instructions plus WebSocket upload progress on the device screen.
 
 ### Peepee's Archive Wireless
 

@@ -48,7 +48,7 @@ Check [our Devices page](https://crosspointreader.com/devices) for the full list
   - WebSocket fast uploads
   - WebDAV handler
   - AP mode (hotspot) and STA mode (join existing Wi-Fi), both with QR helpers
-  - Calibre wireless connect flow
+  - Wireless uploads from the CrossPoint Calibre plugin
   - OPDS browser with saved servers (up to 8), search, pagination, and direct download; hold Back for one second and release in a catalog to return to the main menu
   - OTA update checks and installs from GitHub releases
 

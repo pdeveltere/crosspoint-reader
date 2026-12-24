@@ -22,16 +22,6 @@ class GfxRenderer;
 
 class CrossPointWebServer {
  public:
-  struct WsUploadStatus {
-    bool inProgress = false;
-    size_t received = 0;
-    size_t total = 0;
-    std::string filename;
-    std::string lastCompleteName;
-    size_t lastCompleteSize = 0;
-    unsigned long lastCompleteAt = 0;
-  };
-
   // Used by POST upload handler
   struct UploadState {
     HalFile file;
@@ -67,8 +57,6 @@ class CrossPointWebServer {
 
   // Check if server is running
   bool isRunning() const { return running; }
-
-  WsUploadStatus getWsUploadStatus() const;
 
   // An HTTP upload holds handleClient() until its body is read, so this is polled on each chunk.
   // Returning true drops the client: the upload aborts and its partial file is removed.

@@ -139,9 +139,6 @@ unsigned long wsUploadStartTime = 0;
 bool wsUploadInProgress = false;
 uint8_t wsUploadClientNum = 255;  // 255 = no active upload client
 size_t wsLastProgressSent = 0;
-String wsLastCompleteName;
-size_t wsLastCompleteSize = 0;
-unsigned long wsLastCompleteAt = 0;
 // millis() of each client's last event, 0 for a free slot.
 uint32_t wsLastActivity[WEBSOCKETS_SERVER_CLIENT_MAX] = {};
 
@@ -597,18 +594,6 @@ void CrossPointWebServer::answerDiscovery() const {
   if (messageLen <= 0) return;
   sendto(discoverySocket, message, std::min(static_cast<size_t>(messageLen), sizeof(message) - 1), 0,
          reinterpret_cast<sockaddr*>(&from), fromLen);
-}
-
-CrossPointWebServer::WsUploadStatus CrossPointWebServer::getWsUploadStatus() const {
-  WsUploadStatus status;
-  status.inProgress = wsUploadInProgress;
-  status.received = wsUploadReceived;
-  status.total = wsUploadSize;
-  status.filename = wsUploadFileName.c_str();
-  status.lastCompleteName = wsLastCompleteName.c_str();
-  status.lastCompleteSize = wsLastCompleteSize;
-  status.lastCompleteAt = wsLastCompleteAt;
-  return status;
 }
 
 static void sendStaticContent(WebServer* server, const char* data, size_t len, const char* etag,
@@ -3025,9 +3010,6 @@ void CrossPointWebServer::onWebSocketEvent(uint8_t num, WStype_t type, uint8_t* 
           if (wsUploadSize == 0) {
             // Explicit close() required: file-scope global persists beyond function scope
             wsUploadFile.close();
-            wsLastCompleteName = wsUploadFileName;
-            wsLastCompleteSize = 0;
-            wsLastCompleteAt = millis();
             LOG_DBG("WS", "Zero-byte upload complete: %s", filePath.c_str());
             clearBookCache(filePath.c_str());
             if (library::isLibraryBookFile(filePath.c_str())) library::markLibraryIndexDirty();
@@ -3084,10 +3066,6 @@ void CrossPointWebServer::onWebSocketEvent(uint8_t num, WStype_t type, uint8_t* 
         wsUploadFile.close();
         wsUploadInProgress = false;
         wsUploadClientNum = 255;
-
-        wsLastCompleteName = wsUploadFileName;
-        wsLastCompleteSize = wsUploadSize;
-        wsLastCompleteAt = millis();
 
         unsigned long elapsed = millis() - wsUploadStartTime;
         float kbps = (elapsed > 0) ? (wsUploadSize / 1024.0) / (elapsed / 1000.0) : 0;
